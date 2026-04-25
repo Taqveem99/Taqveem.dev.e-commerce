@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Basant Bazar | Curated Excellence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./retailer.png">
+</head>
+<body>
+ 
+<!-- ══ LOADER ══ -->
+<div id="loader">
+  <div class="loader-inner">
+    <svg class="loader-logo" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+            font-family="Cormorant Garamond" font-size="28" font-weight="300" fill="#c9a84c"
+            letter-spacing="8">BASANT</text>
+    </svg>
+    <div class="loader-line"><div class="loader-fill"></div></div>
+    <span class="loader-sub">Curating Excellence</span>
+  </div>
+</div>
+ 
+<!-- ══ CURSOR ══ -->
+<div id="cursor-ring"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-label"></div>
+ 
+<!-- ══ HEADER ══ -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-text">Basant</span>
+      <span class="logo-sub">BAZAR</span>
+    </div>
+ 
+    <nav class="nav-links">
+      <a href="#" class="nav-link" data-cursor="Browse">New In</a>
+      <a href="#" class="nav-link" data-cursor="Browse">Collections</a>
+      <a href="#" class="nav-link" data-cursor="Browse">Sale</a>
+    </nav>
+ 
+    <div class="header-search-wrap">
+      <input type="text" id="searchInput" placeholder="Search products…" autocomplete="off">
+      <i class="fas fa-search search-icon"></i>
+    </div>
+ 
+    <div class="header-actions">
+      <button class="action-btn" id="userBtn" data-cursor="Account">
+        <i class="fas fa-user"></i>
+      </button>
+      <button class="action-btn" data-cursor="Wishlist">
+        <i class="fas fa-heart"></i>
+      </button>
+      <button class="action-btn cart-trigger" id="cartIcon" data-cursor="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+ 
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+ 
+<!-- ══ MOBILE MENU ══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#">New In</a>
+  <a href="#">Collections</a>
+  <a href="#">Sale</a>
+  <div class="mobile-search">
+    <input type="text" id="mobileSearch" placeholder="Search…">
+  </div>
+</div>
+ 
+<!-- ══ HERO ══ -->
+<section class="hero" id="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="--bg:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1600&h=900&fit=crop&q=80')">
+      <div class="hero-content">
+        <span class="hero-eyebrow reveal-text">New Collection 2025</span>
+        <h1 class="hero-headline reveal-text">Precision<br><em>Crafted</em></h1>
+        <p class="hero-body reveal-text">Timepieces that transcend the ordinary</p>
+        <a href="#" class="hero-cta reveal-text" data-cursor="Shop Now">Explore Now</a>
+      </div>
+    </div>
+    <div class="hero-slide" style="--bg:url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1600&h=900&fit=crop&q=80')">
+      <div class="hero-content">
+        <span class="hero-eyebrow reveal-text">Premium Tech</span>
+        <h1 class="hero-headline reveal-text">Future<br><em>Forward</em></h1>
+        <p class="hero-body reveal-text">Cutting-edge devices for modern lives</p>
+        <a href="#" class="hero-cta reveal-text" data-cursor="Shop Now">Discover More</a>
+      </div>
+    </div>
+    <div class="hero-slide" style="--bg:url('https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=1600&h=900&fit=crop&q=80')">
+      <div class="hero-content">
+        <span class="hero-eyebrow reveal-text">Curated Fashion</span>
+        <h1 class="hero-headline reveal-text">Define<br><em>Your Edge</em></h1>
+        <p class="hero-body reveal-text">Style that speaks before you do</p>
+        <a href="#" class="hero-cta reveal-text" data-cursor="Shop Now">Shop Collection</a>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="hero-controls">
+    <button class="hero-prev" id="heroPrev"><i class="fas fa-arrow-left"></i></button>
+    <div class="hero-dots" id="heroDots"></div>
+    <button class="hero-next" id="heroNext"><i class="fas fa-arrow-right"></i></button>
+  </div>
+ 
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+ 
+<!-- ══ MARQUEE STRIP ══ -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Free shipping over $150</span><span class="sep">✦</span>
+    <span>Premium quality guaranteed</span><span class="sep">✦</span>
+    <span>24/7 Customer support</span><span class="sep">✦</span>
+    <span>Easy returns within 30 days</span><span class="sep">✦</span>
+    <span>Exclusive member offers</span><span class="sep">✦</span>
+    <span>Free shipping over $150</span><span class="sep">✦</span>
+    <span>Premium quality guaranteed</span><span class="sep">✦</span>
+    <span>24/7 Customer support</span><span class="sep">✦</span>
+    <span>Easy returns within 30 days</span><span class="sep">✦</span>
+    <span>Exclusive member offers</span><span class="sep">✦</span>
+  </div>
+</div>
+ 
+<!-- ══ CATEGORY FILTERS ══ -->
+<section class="filters-section">
+  <div class="section-header fade-in-up">
+    <span class="section-eyebrow">Browse by</span>
+    <h2 class="section-title">Category</h2>
+  </div>
+  <div class="filters" id="filtersContainer"></div>
+</section>
+ 
+<!-- ══ SORT BAR ══ -->
+<div class="sort-bar fade-in-up">
+  <span class="results-count" id="resultsCount">12 products</span>
+  <div class="sort-wrap">
+    <label>Sort by</label>
+    <select id="sortSelect">
+      <option value="default">Featured</option>
+      <option value="price-asc">Price: Low → High</option>
+      <option value="price-desc">Price: High → Low</option>
+      <option value="name-asc">Name: A → Z</option>
+      <option value="rating">Top Rated</option>
+    </select>
+  </div>
+</div>
+ 
+<!-- ══ PRODUCTS GRID ══ -->
+<section class="products-section">
+  <div class="products-grid" id="productsGrid"></div>
+  <div class="no-results" id="noResults" style="display:none">
+    <i class="fas fa-search"></i>
+    <p>No products found</p>
+    <button class="btn-ghost" onclick="clearFilters()">Clear filters</button>
+  </div>
+</section>
+ 
+<!-- ══ STATS BANNER ══ -->
+<section class="stats-banner fade-in-up">
+  <div class="stat">
+    <span class="stat-number" data-target="50000">0</span>
+    <span class="stat-plus">+</span>
+    <span class="stat-label">Happy Customers</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <span class="stat-number" data-target="1200">0</span>
+    <span class="stat-plus">+</span>
+    <span class="stat-label">Products Listed</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <span class="stat-number" data-target="98">0</span>
+    <span class="stat-plus">%</span>
+    <span class="stat-label">Satisfaction Rate</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <span class="stat-number" data-target="24">0</span>
+    <span class="stat-plus">/7</span>
+    <span class="stat-label">Support Available</span>
+  </div>
+</section>
+ 
+<!-- ══ CART SIDEBAR ══ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <div>
+      <h3>Your Bag</h3>
+      <span class="cart-item-count" id="cartItemCount">0 items</span>
+    </div>
+    <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your bag is empty</p>
+      <span>Add something beautiful</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <p class="cart-shipping-note">Shipping calculated at checkout</p>
+    <button class="btn-checkout" id="checkoutBtn" data-cursor="Checkout">
+      Proceed to Checkout
+      <i class="fas fa-arrow-right"></i>
+    </button>
+    <button class="btn-ghost-cart" onclick="closeCartSidebar()">Continue Shopping</button>
+  </div>
+</aside>
+ 
+<!-- ══ TOAST ══ -->
+<div class="toast-stack" id="toastStack"></div>
+ 
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span>Basant</span> <em>BAZAR</em>
+      </div>
+      <p class="footer-tagline">Your premium marketplace for authentic products — where tradition meets innovation.</p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/taqveem-ulhaq-1388a925a/" target="_blank" class="social-link" data-cursor="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/taqveemulhaq97?igsh=N21xZmM4cmpkd2sy" target="_blank" class="social-link" data-cursor="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://github.com/Taqveem99" target="_blank" class="social-link" data-cursor="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-link" data-cursor="TikTok"><i class="fab fa-tiktok"></i></a>
+        
+      </div>
+    </div>
+ 
+    <div class="footer-links-grid">
+      <div class="footer-col">
+        <h5>Customer Care</h5>
+        <a href="#">Help Center</a>
+        <a href="#">Track Order</a>
+        <a href="#">Returns & Exchanges</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">FAQs</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">Our Story</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Affiliates</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Accessibility</a>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <a href="mailto:taqveemulhaq97@gmail.com"><i class="fas fa-envelope"></i> Email Us</a>
+        <a href="tel:+923018570942"><i class="fas fa-phone-alt"></i> +92 301 857 0942</a>
+        <a href="https://wa.me/923018570942" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp 24/7</a>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="footer-bottom">
+    <span>© 2025 Basant Bazar. All rights reserved.</span>
+    <div class="payment-methods">
+      <i class="fab fa-cc-visa"></i>
+      <i class="fab fa-cc-mastercard"></i>
+      <i class="fab fa-cc-paypal"></i>
+      <i class="fab fa-cc-apple-pay"></i>
+    </div>
+    <span class="footer-credit">Designed by <em>Taqveem ul Haq</em></span>
+  </div>
+</footer>
+ 
+<script src="./script.js"></script>
+</body>
+</html>
